@@ -1,7 +1,7 @@
 zstyle ':omz:plugins:eza' 'icons' yes
 
 source /opt/homebrew/share/antidote/antidote.zsh
-antidote load ${ZDOTDIR:-$HOME}/repo/dotfiles/zsh_plugins.txt
+antidote load $HOME/repo/dotfiles/zsh_plugins.txt
 ### antidote.sh stop
 
 autoload -U compinit promptinit
@@ -16,3 +16,7 @@ alias vim="$EDITOR"
 if [ -f $HOME/.zshrc_local ]; then
     source $HOME/.zshrc_local
 fi
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/glsorre/.local/bin:$PATH"
