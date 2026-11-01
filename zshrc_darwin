@@ -1,5 +1,7 @@
 zstyle ':omz:plugins:eza' 'icons' yes
 
+VSCODE=code
+
 source /opt/homebrew/share/antidote/antidote.zsh
 antidote load $HOME/repo/dotfiles/zsh_plugins.txt
 ### antidote.sh stop
