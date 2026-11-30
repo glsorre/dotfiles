@@ -1,6 +1,7 @@
 zstyle ':omz:plugins:eza' 'icons' yes
 
 VSCODE=code
+SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
 
 source /opt/homebrew/share/antidote/antidote.zsh
 antidote load $HOME/repo/dotfiles/zsh_plugins.txt
@@ -19,6 +20,3 @@ if [ -f $HOME/.zshrc_local ]; then
     source $HOME/.zshrc_local
 fi
 
-
-# Added by Antigravity CLI installer
-export PATH="/Users/glsorre/.local/bin:$PATH"
