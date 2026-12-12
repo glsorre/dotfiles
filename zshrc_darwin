@@ -1,22 +1,5 @@
-zstyle ':omz:plugins:eza' 'icons' yes
-
-VSCODE=code
 SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
 
-source /opt/homebrew/share/antidote/antidote.zsh
-antidote load $HOME/repo/dotfiles/zsh_plugins.txt
-### antidote.sh stop
+ANTIDOTE_ZSH=/opt/homebrew/share/antidote/antidote.zsh
 
-autoload -U compinit promptinit
-
-PATH=$HOME/bin:/$HOME/.local/bin:$HOME/.opencode/bin:$PATH
-export VISUAL='cursor -w'
-export PAGER='less'
-export EDITOR=$(which nvim)
-
-alias vim="$EDITOR"
-
-if [ -f $HOME/.zshrc_local ]; then
-    source $HOME/.zshrc_local
-fi
-
+PATH=$HOME/.opencode/bin:$PATH
