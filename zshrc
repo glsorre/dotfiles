@@ -59,10 +59,11 @@ fi
 
 if command -v eza >/dev/null 2>&1; then
     zstyle ':omz:plugins:eza' 'icons' yes
+    antidote bundle omzsh/ohmyzsh-plugins:eza
 fi
 
 if command -v lsd >/dev/null 2>&1; then
-    antidote bundle z-shell/zsh-lsd
+    antidote bundle z-shell/zsh-lsdz-shell/zsh-lsd
 fi
 
 if command -v vivid >/dev/null 2>&1; then
