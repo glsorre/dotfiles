@@ -64,6 +64,10 @@ if [ -d $HOME/.microsandbox/bin ]; then
     PATH=$HOME/.microsandbox/bin:$PATH
 fi
 
+if command -v ubi >/dev/null 2>&1; then
+    export UBI_IN="$HOME/bin"
+fi
+
 if command -v vivid >/dev/null 2>&1; then
     export MANPAGER="vivid less -R"
     export LS_COLORS="$(vivid generate solarized-light)"
