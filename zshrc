@@ -11,6 +11,7 @@ fi
 
 export VISUAL='code -w'
 
+BREW_PREFIX=
 case $OSTYPE in
     darwin*) 
         PLATFORM=darwin
@@ -26,11 +27,11 @@ case $OSTYPE in
         ;;
 esac
 
-if [ -f $BREW_PREFIX/bin/brew ]; then
+if [ -n "$BREW_PREFIX" ] && [ -x "$BREW_PREFIX/bin/brew" ]; then
     eval "$($BREW_PREFIX/bin/brew shellenv)"
 fi
 
-if [ -n "$BREW_PREFIX" ]; then
+if [ -n "$BREW_PREFIX" ] && [ -f "$BREW_PREFIX/share/antidote/antidote.zsh" ]; then
     ANTIDOTE_ZSH=$BREW_PREFIX/share/antidote/antidote.zsh
 else
     ANTIDOTE_ZSH=$HOME/.antidote/antidote.zsh
