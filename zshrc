@@ -57,20 +57,23 @@ if command -v ubi >/dev/null 2>&1; then
     export UBI_IN="$HOME/bin"
 fi
 
-if command -v eza >/dev/null 2>&1; then
-    zstyle ':omz:plugins:eza' 'icons' yes
-    antidote bundle omzsh/ohmyzsh-plugins:eza
-fi
-
-if command -v lsd >/dev/null 2>&1; then
-    antidote bundle z-shell/zsh-lsdz-shell/zsh-lsd
-fi
-
 if command -v vivid >/dev/null 2>&1; then
     export MANPAGER="vivid less -R"
     export LS_COLORS="$(vivid generate solarized-light)"
 fi
 antidote load $DOTFILES/zsh_plugins.txt
+
+source <(antidote init)
+
+if command -v eza >/dev/null 2>&1; then
+    zstyle ':omz:plugins:eza' 'icons' yes
+    antidote bundle ohmyzsh/ohmyzsh path:plugins/eza
+fi
+
+# Check $commands, not `command -v`: the eza plugin defines an `lsd` alias
+if (( $+commands[lsd] )); then
+    antidote bundle z-shell/zsh-lsd
+fi
 
 VSCODE=code
 
