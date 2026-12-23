@@ -2,14 +2,12 @@ getantidote/use-omz
 ohmyzsh/ohmyzsh path:lib
 
 ohmyzsh/ohmyzsh path:plugins/starship
-ohmyzsh/ohmyzsh path:plugins/brew
+ohmyzsh/ohmyzsh path:plugins/mise
 ohmyzsh/ohmyzsh path:plugins/python
-ohmyzsh/ohmyzsh path:plugins/pip
+ohmyzsh/ohmyzsh path:plugins/uv
 ohmyzsh/ohmyzsh path:plugins/npm
 ohmyzsh/ohmyzsh path:plugins/git
 ohmyzsh/ohmyzsh path:plugins/vscode
-ohmyzsh/ohmyzsh path:plugins/fzf
-ohmyzsh/ohmyzsh path:plugins/eza
 ohmyzsh/ohmyzsh path:plugins/docker
 ohmyzsh/ohmyzsh path:plugins/docker-compose
 ohmyzsh/ohmyzsh path:plugins/podman
@@ -17,6 +15,7 @@ ohmyzsh/ohmyzsh path:plugins/podman
 zsh-users/zsh-completions
 zsh-users/zsh-syntax-highlighting
 
+z-shell/zsh-lsd
 djui/alias-tips
 caarlos0/zsh-mkc
 Tarrasch/zsh-bd
