@@ -11,11 +11,11 @@ ohmyzsh/ohmyzsh path:plugins/vscode
 ohmyzsh/ohmyzsh path:plugins/docker
 ohmyzsh/ohmyzsh path:plugins/docker-compose
 ohmyzsh/ohmyzsh path:plugins/podman
+ohmyzsh/ohmyzsh path:plugins/eza
 
 zsh-users/zsh-completions
 zsh-users/zsh-syntax-highlighting
 
-z-shell/zsh-lsd
 djui/alias-tips
 caarlos0/zsh-mkc
 Tarrasch/zsh-bd

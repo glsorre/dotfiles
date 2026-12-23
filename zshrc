@@ -1,4 +1,5 @@
 DOTFILES=$HOME/.dotfiles
+autoload -U compinit promptinit
 
 if [ -d $HOME/.local/bin ]; then
     PATH=$HOME/.local/bin:$PATH
@@ -14,7 +15,7 @@ case $OSTYPE in
     darwin*) 
         PLATFORM=darwin
         if [ -d /opt/homebrew ]; then
-            BREW_PREFIX=/opt/homebrew
+             BREW_PREFIX=/opt/homebrew
         fi
         ;;
     linux*)
@@ -29,28 +30,15 @@ if [ -f $BREW_PREFIX/bin/brew ]; then
     eval "$($BREW_PREFIX/bin/brew shellenv)"
 fi
 
-if [ -z "$BREW_PREFIX" ]; then
+if [ -n "$BREW_PREFIX" ]; then
     ANTIDOTE_ZSH=$BREW_PREFIX/share/antidote/antidote.zsh
 else
     ANTIDOTE_ZSH=$HOME/.antidote/antidote.zsh
 fi
 
-zstyle ':omz:plugins:eza' 'icons' yes
-
-VSCODE=code
-
 [ -f $DOTFILES/zshrc_$PLATFORM ] && source $DOTFILES/zshrc_$PLATFORM
 
-if [ -f "$ANTIDOTE_ZSH" ]; then
-    source $ANTIDOTE_ZSH
-    antidote load $DOTFILES/zsh_plugins.txt
-fi
-
-autoload -U compinit promptinit
-
-export PAGER='less'
-export EDITOR=$(which nvim)
-alias vim="$EDITOR"
+source $ANTIDOTE_ZSH
 
 if [ -f $HOME/.zshrc_local ]; then
     source $HOME/.zshrc_local
@@ -68,6 +56,23 @@ if command -v ubi >/dev/null 2>&1; then
     export UBI_IN="$HOME/bin"
 fi
 
+if command -v eza >/dev/null 2>&1; then
+    zstyle ':omz:plugins:eza' 'icons' yes
+fi
+
+if command -v lsd >/dev/null 2>&1; then
+    antidote load z-shell/zsh-lsd
+fi
+
 if command -v vivid >/dev/null 2>&1; then
     export MANPAGER="vivid less -R"
     export LS_COLORS="$(vivid generate solarized-light)"
+fi
+antidote load $DOTFILES/zsh_plugins.txt
+
+VSCODE=code
+
+export PAGER='less'
+export EDITOR=$(which nvim)
+alias vim="$EDITOR"
+
