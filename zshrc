@@ -41,10 +41,6 @@ fi
 
 source $ANTIDOTE_ZSH
 
-if [ -f $HOME/.zshrc_local ]; then
-    source $HOME/.zshrc_local
-fi
-
 if  [ -f $HOME/.local/bin/mise ]; then
     eval "$($HOME/.local/bin/mise activate zsh)"
 fi
@@ -81,3 +77,6 @@ export PAGER='less'
 export EDITOR=$(which nvim)
 alias vim="$EDITOR"
 
+if [ -f $HOME/.zshrc_local ]; then
+    source $HOME/.zshrc_local
+fi
